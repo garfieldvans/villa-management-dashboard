@@ -4,12 +4,14 @@ import { NextResponse } from "next/server"
 
 export async function DELETE(
     request: Request,
-    { params }: { params: { id: string } }
+    context: { params: Promise<{ id: string }> }
 ) {
+
+    const { id } = await context.params
 
     await prisma.reservation.delete({
         where: {
-            id: params.id
+            id
         }
     })
 
@@ -18,16 +20,26 @@ export async function DELETE(
 
 export async function PUT(
   request: Request,
-  { params }: { params: Promise<{ id: string }> }
+  context: { params: Promise<{ id: string }> }
 ) {
 
   const body = await request.json()
+
+  // Validate villaId
+  if (!body.villaId) {
+    return NextResponse.json(
+      { message: "villaId is required" },
+      { status: 400 }
+    )
+  }
+
+  const { id } = await context.params
 
   const overlapping = await prisma.reservation.findFirst({
     where: {
       villaId: body.villaId,
       id: {
-        not: (await params).id
+        not: id
       },
       AND: [
         { checkIn: { lt: new Date(body.checkOut) } },
@@ -47,7 +59,7 @@ export async function PUT(
 
     const reservation = await prisma.reservation.update({
       where: {
-        id: (await params).id
+        id
       },
       data: {
         guestName: body.guestName,

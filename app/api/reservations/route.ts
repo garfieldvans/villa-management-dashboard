@@ -4,6 +4,7 @@ import {
   isDateAvailable
 } from "@/services/reservations.service"
 import { prisma } from "@/lib/prisma"
+import { createReservationSchema } from "@/schemas/booking.schema"
 
 export async function GET() {
 
@@ -22,8 +23,20 @@ export async function GET() {
 export async function POST(req: Request) {
   try {
     const body = await req.json()
+    const validation = createReservationSchema.safeParse(body)
+    
+    if (!validation.success) {
+      const errors = validation.error.issues.map(err => ({
+        path: err.path.join("."),
+        message: err.message
+      }))
+      return NextResponse.json(
+        { message: "Validation failed", errors },
+        { status: 400 }
+      )
+    }
 
-    const { villaId, checkIn, checkOut, guestName, guestContact, status } = body
+    const { villaId, checkIn, checkOut, guestName, guestContact, status } = validation.data
 
     const available = await isDateAvailable(
       villaId,
@@ -41,10 +54,10 @@ export async function POST(req: Request) {
     const reservation = await createReservation({
       villaId,
       guestName,
-      guestContact,
+      guestContact: guestContact || null,
       checkIn: new Date(checkIn),
       checkOut: new Date(checkOut),
-      status,
+      status
     })
 
     return NextResponse.json(reservation)

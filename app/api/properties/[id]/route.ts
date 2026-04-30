@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma"
 import { deleteProperty, getPropertyById, updateProperty } from "@/services/properties.service"
 import { NextResponse } from "next/server"
+import { updateVillaSchema } from "@/schemas/property.schema"
 
 export async function GET(
   req: Request,
@@ -50,6 +51,20 @@ export async function PUT(
         (file) => file instanceof File && file.size > 0
     ) as File[]
 
+    // Zod validation
+    const validation = updateVillaSchema.safeParse(data)
+    
+    if (!validation.success) {
+      const errors = validation.error.issues.map(err => ({
+        path: err.path.join("."),
+        message: err.message
+      }))
+      return NextResponse.json(
+        { message: "Validation failed", errors },
+        { status: 400 }
+      )
+    }
+
     const photoUrls: string[] = []
 
     const fs = await import("fs/promises")
@@ -69,7 +84,7 @@ export async function PUT(
     }
 
     const property = await updateProperty(id, {
-        ...data,
+        ...validation.data,
         ...(photoUrls.length > 0 && { photos: photoUrls })
     })
 

@@ -23,9 +23,10 @@ export async function isDateAvailable(
 export async function createReservation(data: {
   villaId: string
   guestName: string
-  guestContact: String
+  guestContact: string | null
   checkIn: Date
   checkOut: Date
+  status?: "confirmed" | "checked-in" | "checked-out" | "cancelled" | null
 }) {
 
   return prisma.reservation.create({
@@ -42,4 +43,11 @@ export async function getReservationsByVilla(villaId: string) {
     orderBy: { checkIn: "asc" }
   })
 
+}
+
+export async function deleteReservation(id: string) {
+
+  return prisma.reservation.delete({
+    where: { id }
+  })
 }

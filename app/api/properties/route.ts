@@ -1,5 +1,6 @@
 import { createProperty, deleteProperty, getProperties } from "@/services/properties.service"
 import { NextResponse } from "next/server"
+import { createVillaSchema } from "@/schemas/property.schema"
 
 export async function GET() {
   const data = await getProperties()
@@ -12,6 +13,17 @@ export async function POST(req: Request) {
 
   const data = JSON.parse(formData.get("data") as string)
   const photos = formData.getAll("photos") as File[]
+
+  // Zod validation
+  const validation = createVillaSchema.safeParse(data)
+
+  if (!validation.success) {
+    const errors = validation.error.issues.map(err => ({
+      path: err.path.join("."),
+      message: err.message
+    }))
+    return NextResponse.json({ errors }, { status: 400 })
+  }
 
   const photoUrls: string[] = []
 
@@ -31,7 +43,7 @@ export async function POST(req: Request) {
   }
 
   const property = await createProperty({
-    ...data,
+    ...validation.data,
     photos: photoUrls
   })
 
