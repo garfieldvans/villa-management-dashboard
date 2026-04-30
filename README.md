@@ -1,36 +1,128 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Villa Management System
 
-## Getting Started
+A modern villa property management system built with Next.js 16, Prisma, and PostgreSQL. Manage villa properties, reservations, and frontdesk operations with ease.
 
-First, run the development server:
+## Project Summary
+
+This is a comprehensive villa management application designed for property managers and hospitality businesses. The system provides a complete workflow for managing villa properties, handling guest reservations, and managing frontdesk operations.
+
+### Key Features
+
+- **Property Management** — Create, edit, and view villa properties with photos, facilities, pricing, and capacity
+- **Reservation System** — Manage guest bookings with check-in/check-out dates, guest details, and reservation history
+- **Dashboard** — Overview cards and analytics for quick business insights
+- **Frontdesk Operations** — Select units and manage daily frontdesk workflows
+- **Reports** — View reservation and property reports
+- **Settings** — Configure system preferences
+
+## Technology Stack
+
+| Category | Technology |
+|----------|------------|
+| Framework | Next.js 16.2.4 |
+| Language | TypeScript |
+| Database | PostgreSQL with Prisma ORM |
+| UI Library | Material UI (@mui/material, @mui/x-date-pickers) |
+| Styling | Tailwind CSS 4 |
+| Validation | Zod |
+| Date Handling | date-fns, dayjs |
+| Icons | react-icons |
+
+## Installation
+
+### Prerequisites
+
+- Node.js 18+
+- PostgreSQL database
+- npm or yarn
+
+### Clone and Setup
 
 ```bash
-npm run dev
+# Clone the repository
+git clone https://github.com/garfieldvans/villa-management-dashboard.git
+cd villa-management
+
+# Install dependencies
+npm install
 # or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+yarn install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Database Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Create .env file with your database URL
+# Example:
+# DATABASE_URL="postgresql://user:password@localhost:5432/villa_management"
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Run Prisma migrations
+npx prisma migrate dev
 
-## Learn More
+# Generate Prisma Client
+npx prisma generate
+```
 
-To learn more about Next.js, take a look at the following resources:
+### File Upload Setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+This project contain an upload file and it's run inline on this project (for now), so you need to add uploads folder inside the "public" folder.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
 
-## Deploy on Vercel
+### Running the Application
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# Development server
+npm run dev
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Build for production
+npm run build
+
+# Start production server
+npm start
+```
+
+The application will be available at `http://localhost:3000`.
+
+## Project Structure
+
+```
+villa-management/
+├── app/                    # Next.js App Router pages
+│   ├── api/               # API routes
+│   │   ├── properties/   # Property CRUD endpoints
+│   │   └── reservations/ # Reservation endpoints
+│   ├── dashboard/        # Dashboard page
+│   ├── frontdesk/       # Frontdesk operations
+│   ├── properties/      # Property management
+│   ├── reports/         # Reports page
+│   └── settings/        # Settings page
+├── components/           # Reusable React components
+├── lib/                  # Utility libraries (Prisma client)
+├── prisma/               # Database schema and migrations
+├── schemas/              # Zod validation schemas
+├── services/             # Business logic services
+└── utils/                # Helper functions and data
+```
+
+## Database Schema
+
+- **Villa** — id, name, address, description, status, price, capacity, photos[], facilities[]
+- **Reservation** — id, villaId, checkIn, checkOut, guestName, guestContact, createdAt
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/properties` | List all properties |
+| POST | `/api/properties` | Create new property |
+| GET | `/api/properties/[id]` | Get property by ID |
+| PUT | `/api/properties/[id]` | Update property |
+| DELETE | `/api/properties/[id]` | Delete property |
+| GET | `/api/reservations` | List all reservations |
+| POST | `/api/reservations` | Create new reservation |
+
+## License
+
+Private — All rights reserved

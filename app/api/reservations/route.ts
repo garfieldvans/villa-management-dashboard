@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json()
 
-    const { villaId, checkIn, checkOut, guestName, guestContact } = body
+    const { villaId, checkIn, checkOut, guestName, guestContact, status } = body
 
     const available = await isDateAvailable(
       villaId,
@@ -43,7 +43,8 @@ export async function POST(req: Request) {
       guestName,
       guestContact,
       checkIn: new Date(checkIn),
-      checkOut: new Date(checkOut)
+      checkOut: new Date(checkOut),
+      status,
     })
 
     return NextResponse.json(reservation)

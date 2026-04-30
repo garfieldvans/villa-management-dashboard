@@ -3,11 +3,10 @@
 import { useState, useEffect, use } from "react"
 import { useRouter } from "next/navigation"
 import { Paper, TextField } from "@mui/material"
-import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { Dayjs } from "dayjs";
+import dayjs, { Dayjs } from "dayjs";
 
 export default function ReservationPage({
   params,
@@ -72,7 +71,8 @@ export default function ReservationPage({
         guestName,
         guestContact,
         checkIn: checkIn?.toISOString(),
-        checkOut: checkOut?.toISOString()
+        checkOut: checkOut?.toISOString(),
+        status: "confirmed"
       })
     })
 
@@ -130,25 +130,20 @@ export default function ReservationPage({
                 onChange={(e) => setGuestName(e.target.value)}
                 fullWidth
                 required
-
               />
+
               <TextField
                 label="Phone"
                 value={guestContact}
                 onChange={(e) => setGuestContact(e.target.value)}
                 fullWidth
                 required
-
               />
-
 
               <div className="grid grid-cols-2 gap-3">
                 <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DatePicker label="Choose check-in date" value={checkIn} onChange={(newValue) => setCheckIn(newValue)} />
-                </LocalizationProvider>
-
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DatePicker label="Choose check-out date" value={checkOut} onChange={(newValue) => setCheckOut(newValue)} />
+                  <DatePicker label="Choose check-in date" minDate={dayjs()} value={checkIn} onChange={(newValue) => setCheckIn(newValue)} />
+                  <DatePicker label="Choose check-out date" minDate={checkIn || dayjs()} value={checkOut} onChange={(newValue) => setCheckOut(newValue)} />
                 </LocalizationProvider>
               </div>
 

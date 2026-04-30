@@ -19,7 +19,6 @@ import { VscOpenPreview } from 'react-icons/vsc'
 
 export default function PropertiesTable({ properties }: any) {
   const router = useRouter()
-
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null)
   const [selectedId, setSelectedId] = useState<string | any>(null)
 
@@ -39,12 +38,7 @@ export default function PropertiesTable({ properties }: any) {
     setSelectedId(null)
   }
 
-
-  // delete villa with id = selectedId
   async function handleDelete(id: string) {
-    console.log("ini id", id);
-    
-
   const confirmDelete = confirm("Delete this property?")
 
   if (!confirmDelete) return
@@ -54,7 +48,6 @@ export default function PropertiesTable({ properties }: any) {
   })
 
   handleClose()
-
   router.refresh()
 }
 
@@ -64,11 +57,11 @@ export default function PropertiesTable({ properties }: any) {
 
         <TableHead>
           <TableRow className='head-table'>
-            <TableCell sx={{fontSize:"1rem", fontWeight:"600"}}>Name</TableCell>
-            <TableCell sx={{fontSize:"1rem", fontWeight:"600"}}>Location</TableCell>
-            <TableCell sx={{fontSize:"1rem", fontWeight:"600"}}>Capacity</TableCell>
-            <TableCell sx={{fontSize:"1rem", fontWeight:"600"}}>Price</TableCell>
-            <TableCell sx={{fontSize:"1rem", fontWeight:"600"}}>Status</TableCell>
+            <TableCell sx={{fontSize:"1rem", fontWeight:"600", textWrap: "nowrap" }}>Name</TableCell>
+            <TableCell sx={{fontSize:"1rem", fontWeight:"600", textWrap: "nowrap" }}>Location</TableCell>
+            <TableCell sx={{fontSize:"1rem", fontWeight:"600", textWrap: "nowrap" }}>Capacity</TableCell>
+            <TableCell sx={{fontSize:"1rem", fontWeight:"600", textWrap: "nowrap" }}>Price</TableCell>
+            <TableCell sx={{fontSize:"1rem", fontWeight:"600", textWrap: "nowrap" }}>Status</TableCell>
             <TableCell></TableCell>
           </TableRow>
         </TableHead>
@@ -95,22 +88,17 @@ export default function PropertiesTable({ properties }: any) {
               </TableCell>
 
               <TableCell>
-
                 <button
                   className='row-action'
                   onClick={(e) => handleClick(e, villa.id)}
                 >
                   <HiOutlineDotsVertical size={20} />
                 </button>
-
               </TableCell>
-
             </TableRow>
-
           ))}
 
         </TableBody>
-
       </Table>
 
       <Popover

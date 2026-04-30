@@ -35,6 +35,7 @@ model Reservation {
   checkOut  DateTime
   guestName String
   guestContact String?
+  status    String?
   createdAt DateTime @default(now())
 
   villa Villa @relation(fields: [villaId], references: [id])

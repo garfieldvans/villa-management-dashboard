@@ -16,7 +16,7 @@
   --font-main-lighter: #858D9D;
   --font-main-light: #5D6679;
   --font-primary: #1366D9;
-  --font-error:#F36960;
+  --font-error: #F36960;
   --font-success: #41C588;
 
 }
@@ -84,4 +84,27 @@ body {
 .hover-default:hover {
   transition: background-color 0.2s ease;
   background-color: var(--bg-success-hover);
+}
+
+.popover-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border: #989FAD solid 1px;
+  background-color: #989FAD;
+  overflow: hidden;
+}
+
+.btn-popover {
+  background-color: var(--bg-main);
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  color: #5D6679;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }

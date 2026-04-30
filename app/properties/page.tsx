@@ -110,7 +110,6 @@ export default function Properties() {
           <div className="section-content mt-6">
             <PropertiesTable properties={filtered} />
           </div>
-
         </div>
       </div>
     </div>
