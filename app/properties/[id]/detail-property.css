@@ -1,0 +1,136 @@
+/* details */
+.section-images {
+    width: 100%;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-around;
+}
+
+.thumbnail-main {
+    width: 100%;
+    max-width: 50%;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    overflow: hidden;
+}
+
+.img-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .25rem;
+    width: 100%;
+    max-width: 50%;
+}
+
+.img-grid-item {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+}
+
+.property-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.remaining-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.field-detail {}
+
+.field-title {
+    font-size: 2.4rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    color: black;
+    max-width: 80%;
+}
+
+.field-text-small {
+    display: flex;
+    gap: 1rem;
+    font-size: 1rem;
+    padding-block: 1rem;
+    color: black;
+    align-items: center;
+    justify-content: flex-start;
+    max-width: 80%;
+}
+
+.content-context {
+    display: flex;
+    gap: 1rem;
+    max-width: 80%;
+    background-color: #FAFAFA;
+    border: 1px solid #EBEBEB;
+    padding: .5rem;
+    border-radius: .5rem;
+}
+
+.price-text {
+    display: flex;
+    gap: 6px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.price-text small {
+    color: #29a8f7;
+    background-color: #d4e9f6;
+    border-radius: 8px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    padding: .1rem .5rem;
+    font-size: .9rem;
+}
+
+.price-card {
+    padding-right: 1rem;
+    border-right: 1px solid #EBEBEB;
+}
+
+.facilities-container {
+    display: flex;
+    gap: 1rem;
+    padding: .2rem;
+}
+
+.story-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.fallback-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    border-radius: 999px;
+    background-color: var(--bg-secondary);
+}
+
+.fallback-btn {
+    display: flex;
+    padding: .5rem;
+    gap: 10px;
+    font-size: .9rem;
+}

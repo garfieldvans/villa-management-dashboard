@@ -1,0 +1,25 @@
+.header-container {
+    position: sticky;
+    top: 0;
+    left: 16rem; /* Adjust based on sidebar width */
+    width: 100%;
+    height: fit-content;
+    padding: .5rem;
+    background: var(--bg-main);
+    color: var(--font-main);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.header-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--font-main);
+}
+.header-subtitle {
+    font-size: 0.875rem;
+    color: var(--font-main-lighter);
+    margin-top: 0.25rem;
+}

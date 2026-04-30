@@ -1,0 +1,66 @@
+.filter-option {
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-filter.active {
+    background-color: var(--light-green);
+    color: var(--pimary-green);
+}
+.btn-filter{
+    background-color: var(--bg-main);
+    border-radius: 9999px;
+    border: 1px solid #989FAD;
+    padding: .5rem 1rem;
+    font-size: .9rem;
+    line-height: 1.2;
+    color: #5D6679;
+    cursor: pointer;
+}
+
+.popover-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    border: #989FAD solid 1px;
+    background-color: #989FAD;
+    overflow: hidden;
+}
+
+.btn-popover {
+    background-color: var(--bg-main);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    color: #5D6679;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.unit-status.booked{
+    background-color: var(--bg-error-hover);
+    color: var(--font-error);
+}
+.unit-status.available{
+    background-color: var(--bg-success-hover);
+    color: var(--font-success);
+}
+.unit-status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: .1rem 1rem;
+    border-radius: 9999px;
+    font-size: .9rem;
+}
+

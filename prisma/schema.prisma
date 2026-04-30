@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Villa {
+  id          String   @id @default(cuid())
+  name        String
+  address     String?
+  description String?
+  status      String?
+  price       Int
+  capacity    Int
+
+  photos      String[]
+  facilities  String[]
+
+  reservations Reservation[]
+
+  createdAt   DateTime @default(now())
+}
+
+model Reservation {
+  id        String   @id @default(cuid())
+  villaId   String
+  checkIn   DateTime
+  checkOut  DateTime
+  guestName String
+  guestContact String?
+  createdAt DateTime @default(now())
+
+  villa Villa @relation(fields: [villaId], references: [id])
+}
