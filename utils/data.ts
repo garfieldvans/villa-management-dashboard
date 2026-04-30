@@ -25,18 +25,6 @@ export const navItems = [
         icon: BsHouses 
     },
     { 
-        name: 'Guests', 
-        contextTitle: "Manage all guest information", 
-        href: '/guests', 
-        icon: IoMdPeople 
-    },
-    { 
-        name: 'Payments', 
-        contextTitle: "Manage and track all payment transactions", 
-        href: '/payments', 
-        icon: MdOutlinePayment 
-    },
-    { 
         name: 'Reports', 
         contextTitle: "Generate and view detailed reports on villa performance", 
         href: '/reports', 
